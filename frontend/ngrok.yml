@@ -1,0 +1,16 @@
+version: 3
+
+agent:
+  authtoken: 31PSBGG00hrzkqwCPSknLvv0wWZ_6tjK2Jaq23s5HAAs2isa6
+
+endpoints:
+  - name: mytunnel
+    upstream:
+      url: http://localhost:5173
+    traffic_policy:
+      inbound:
+        - actions:
+            - type: add-headers
+              config:
+                headers:
+                  host: localhost:5173
