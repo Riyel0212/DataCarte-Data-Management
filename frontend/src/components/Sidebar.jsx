@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { FaHome } from 'react-icons/fa';
-import { MdOutlineDesignServices } from 'react-icons/md';
-import { FaCircleInfo } from 'react-icons/fa6';
-import { IoLogOut } from 'react-icons/io5';
-import { useAuth } from '../contexts/AuthContext';
+import { FaHome } from "react-icons/fa";
+import { MdOutlineDesignServices } from "react-icons/md";
+import { FaCircleInfo } from "react-icons/fa6";
+import { IoLogOut } from "react-icons/io5";
+import { FaChalkboardTeacher } from "react-icons/fa"; // Added icon for Classrooms tab
+import { useAuth } from "../contexts/AuthContext";
 
 const sidebarWidthExpanded = 300;
 const sidebarWidthCollapsed = 100;
@@ -15,8 +16,6 @@ export default function Sidebar({ onExpandChange }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const sidebarRef = useRef(null);
   const fileInputRef = useRef(null);
-  
-  // Get auth functions and user data
   const { logout, user } = useAuth();
 
   useEffect(() => {
@@ -35,7 +34,6 @@ export default function Sidebar({ onExpandChange }) {
     }
   }, [isModalOpen]);
 
-  // Notify parent component when expansion state changes
   useEffect(() => {
     if (onExpandChange) {
       onExpandChange(isExpanded);
@@ -62,7 +60,6 @@ export default function Sidebar({ onExpandChange }) {
     setIsExpanded(false);
   }
 
-  // Handle logout
   function handleLogout() {
     logout();
   }
@@ -93,7 +90,6 @@ export default function Sidebar({ onExpandChange }) {
           alignItems: "center",
         }}
       >
-        {/* Profile picture */}
         <div
           style={{
             width: "100%",
@@ -125,7 +121,14 @@ export default function Sidebar({ onExpandChange }) {
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             ) : (
-              <div style={{ fontSize: 30, color: "#888", textAlign: "center", lineHeight: "60px" }}>
+              <div
+                style={{
+                  fontSize: 30,
+                  color: "#888",
+                  textAlign: "center",
+                  lineHeight: "60px",
+                }}
+              >
                 👤
               </div>
             )}
@@ -140,14 +143,12 @@ export default function Sidebar({ onExpandChange }) {
                 userSelect: "none",
               }}
             >
-              {user?.firstName || 'Username'}
+              {user?.firstName || "Username"}
             </span>
           )}
         </div>
 
-        {/* Navigation Items Container */}
         <div style={{ flex: 1, width: "100%" }}>
-          {/* Sidebar Items */}
           <Link
             to="/home"
             className={`sidebar-item ${isExpanded ? "expanded" : ""}`}
@@ -177,40 +178,54 @@ export default function Sidebar({ onExpandChange }) {
             <MdOutlineDesignServices className="sidebar-icon" color="white" />
             {isExpanded && <span className="sidebar-label">Services</span>}
           </Link>
+
+          {/* NEW Classrooms Tab */}
+          <Link
+            to="/classrooms"
+            className={`sidebar-item ${isExpanded ? "expanded" : ""}`}
+            tabIndex={0}
+            style={{ textDecoration: "none" }}
+          >
+            <FaChalkboardTeacher className="sidebar-icon" color="white" />
+            {isExpanded && <span className="sidebar-label">Classrooms</span>}
+          </Link>
         </div>
 
-        {/* Logout Button - Fixed at bottom */}
-        <div 
-          style={{ 
-            width: "100%", 
-            padding: "16px", 
+        <div
+          style={{
+            width: "100%",
+            padding: "16px",
             boxSizing: "border-box",
             borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-            marginTop: "auto"
+            marginTop: "auto",
           }}
         >
           <button
             onClick={handleLogout}
-            className={`sidebar-item logout-item ${isExpanded ? "expanded" : ""}`}
+            className={`sidebar-item logout-item ${
+              isExpanded ? "expanded" : ""
+            }`}
             tabIndex={0}
-            style={{ 
+            style={{
               textDecoration: "none",
               background: "none",
               border: "none",
               color: "inherit",
               font: "inherit",
               cursor: "pointer",
-              outline: "inherit"
+              outline: "inherit",
             }}
             title="Logout"
           >
             <IoLogOut className="sidebar-icon logout-icon" color="#ff6b6b" />
-            {isExpanded && <span className="sidebar-label logout-label">Logout</span>}
+            {isExpanded && (
+              <span className="sidebar-label logout-label">Logout</span>
+            )}
           </button>
         </div>
       </div>
 
-      {/* Modal for image upload */}
+      {/* Modal for image upload here (unchanged) */}
       {isModalOpen && (
         <div
           onClick={() => setIsModalOpen(false)}
@@ -249,9 +264,7 @@ export default function Sidebar({ onExpandChange }) {
             <button
               onClick={(e) => {
                 e.preventDefault();
-                if (fileInputRef.current) {
-                  fileInputRef.current.click();
-                }
+                if (fileInputRef.current) fileInputRef.current.click();
               }}
               style={{
                 backgroundColor: "#007bff",
@@ -341,7 +354,8 @@ export default function Sidebar({ onExpandChange }) {
           display: inline-block;
           transform-origin: left center;
           transform: scale(1);
-          transition: max-width 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+          transition: max-width 0.3s ease, opacity 0.3s ease,
+            transform 0.3s ease;
         }
         .logout-label {
           color: #ff6b6b !important;
