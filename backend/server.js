@@ -31,6 +31,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/auth", authRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/teacher", teacherRoutes);
+const adminRoutes = require("./routes/adminRoutes");
+app.use("/api/admin", adminRoutes);
+const teacherModulesRoutes = require("./routes/teacherModulesRoutes");
+
+app.use("/api/teacher/modules", teacherModulesRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
